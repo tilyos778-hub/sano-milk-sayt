@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sano Milk — Denov tumani bo'yicha rasmiy diller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D90838; --red-d:#A10629; --blue:#1A47A4; --blue-l:#3C6DD6; --blue-d:#11307A;
+    --bg:#FFF8F3; --ink:#1A2233; --card:#FFFFFF; --muted:#5A6275; --line:#EFE4DA;
+    --sh:0 1px 2px rgba(26,34,51,.06),0 10px 24px rgba(26,34,51,.08),0 30px 60px rgba(26,34,51,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+  img{display:block;max-width:100%}
+  h1,h2,h3{font-family:'Montserrat',sans-serif;line-height:1.15;color:var(--ink)}
+  h1{font-size:clamp(34px,5.2vw,62px);font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,3.8vw,46px);font-weight:800;letter-spacing:-.015em;margin-bottom:44px;max-width:820px}
+  h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:100px 0;position:relative}
+  .hl{color:var(--red);position:relative;white-space:nowrap}
+  .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.16em;background:var(--red);opacity:.18;border-radius:4px;transform-origin:left;transform:scaleX(0);transition:transform 1s .5s cubic-bezier(.2,.8,.2,1)}
+  .in .hl::after,.hero .hl::after{transform:scaleX(1)}
+
+  /* ---------- Jonli ikonkalar ---------- */
+  .ico{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+  .rv .ico.draw{stroke-dasharray:100;stroke-dashoffset:100}
+  .rv.in .ico.draw{animation:draw 1.3s .25s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  .i3d{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:none;color:#fff;position:relative;
+       background:linear-gradient(150deg,var(--blue-l) 0%,var(--blue) 55%,var(--blue-d) 100%);
+       box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.18),0 12px 22px rgba(26,71,164,.35);
+       transform:translateZ(46px)}
+  .i3d::before{content:"";position:absolute;inset:6px 10px auto;height:40%;border-radius:14px 14px 30px 30px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0))}
+  .i3d.red{background:linear-gradient(150deg,#F2365F 0%,var(--red) 55%,var(--red-d) 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.18),0 12px 22px rgba(217,8,56,.32)}
+  .i3d .ico{width:30px;height:30px;stroke-width:2.2;position:relative}
+  /* doimiy yengil harakat */
+  .a-drive{animation:drive 2.6s ease-in-out infinite}
+  .a-swing{animation:swing 3s ease-in-out infinite;transform-origin:20% 20%}
+  .a-spin{animation:spinb 4s ease-in-out infinite}
+  .a-bob{animation:bob 2.8s ease-in-out infinite}
+  .a-shake{animation:shake 3.4s ease-in-out infinite}
+  .a-pulse{animation:pulse 2.4s ease-in-out infinite}
+  .a-flip{animation:flip 4.2s ease-in-out infinite}
+  .a-tick{animation:tick 4s steps(1) infinite}
+  @keyframes drive{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px) translateY(-1px)}}
+  @keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+  @keyframes spinb{0%,60%{transform:rotate(0)}80%,100%{transform:rotate(-360deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(5deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  @keyframes flip{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}
+  @keyframes tick{0%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}}
+  .tilt:hover .i3d{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes hop{0%{transform:translateZ(46px)}40%{transform:translateZ(70px) translateY(-8px) scale(1.08)}100%{transform:translateZ(46px)}}
+
+  /* ---------- 3D tugma ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#EE1E4C,var(--red));color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;padding:18px 32px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+       box-shadow:0 6px 0 var(--red-d),0 16px 28px rgba(217,8,56,.35);transform:translateY(0);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--red-d),0 22px 34px rgba(217,8,56,.4)}
+  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--red-d),0 6px 12px rgba(217,8,56,.3)}
+  .btn .ico{width:20px;height:20px;stroke-width:2.6;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* ---------- Tilt (3D egilish) ---------- */
+  .tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;will-change:transform;position:relative}
+  .tilt.on{transition:transform .08s linear,box-shadow .4s}
+  .tilt .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+       background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
+  .tilt:hover .glare{opacity:1}
+  .z1{transform:translateZ(24px)}
+  .z2{transform:translateZ(36px)}
+
+  /* ---------- Chiqib kelish ---------- */
+  .rv{opacity:0;transform:translateY(40px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .rv.tilt.in{transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---------- Sarlavha qatori ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:block;width:150px;transition:transform .3s}
+  .logo img{width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(217,8,56,.18))}
+  .logo:hover{transform:rotate(-3deg) scale(1.04)}
+  .flogo{width:150px;opacity:.95}
+  header .btn{padding:11px 22px;font-size:15px;box-shadow:0 4px 0 var(--red-d),0 8px 16px rgba(217,8,56,.25)}
+
+  /* ---------- 1. Birinchi ekran ---------- */
+  .hero{padding:64px 0 110px;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);z-index:-1}
+  .hero::before{width:620px;height:620px;right:-160px;top:-140px;background:radial-gradient(circle,rgba(26,71,164,.16),rgba(26,71,164,0) 65%)}
+  .hero::after{width:520px;height:520px;left:-200px;bottom:-200px;background:radial-gradient(circle,rgba(217,8,56,.12),rgba(217,8,56,0) 65%)}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+  .hero h1{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero p.lead{font-size:20px;color:var(--muted);margin:24px 0 34px;max-width:540px;animation:rise .9s .12s cubic-bezier(.2,.8,.2,1) both}
+  .hero .btn{animation:rise .9s .24s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  .badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px;list-style:none;max-width:540px}
+  .badges li{display:flex;align-items:center;gap:12px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);
+             animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .badges li:nth-child(1){animation-delay:.35s}.badges li:nth-child(2){animation-delay:.45s}.badges li:nth-child(3){animation-delay:.55s}.badges li:nth-child(4){animation-delay:.65s}
+  .badges li:hover{transform:translateY(-3px) scale(1.03);transition:transform .2s}
+  .badges .chk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;
+               background:linear-gradient(150deg,var(--blue-l),var(--blue-d));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 5px 10px rgba(26,71,164,.3)}
+  .badges .chk .ico{width:18px;height:18px;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s 1s forwards}
+
+  .scene{position:relative;perspective:1200px;padding:40px 30px}
+  .photo3d{border-radius:26px;overflow:hidden;transform:rotateY(-14deg) rotateX(6deg);box-shadow:30px 40px 70px rgba(26,34,51,.28),0 0 0 8px #fff;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .scene:hover .photo3d{transform:rotateY(-4deg) rotateX(2deg) scale(1.02)}
+  .photo3d img{width:100%;height:auto}
+  .float{position:absolute;filter:drop-shadow(0 18px 18px rgba(26,34,51,.3));animation:floaty 5s ease-in-out infinite;pointer-events:none}
+  .f1{height:46%;left:-4px;bottom:-10px;animation-delay:-1s}
+  .f2{height:28%;right:-6px;bottom:-14px;animation-delay:-2.5s}
+  .f3{height:24%;right:8%;top:-6px;animation-delay:-3.6s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+
+  /* ---------- Kartalar ---------- */
+  .grid{display:grid;gap:24px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border-radius:24px;padding:32px 28px;box-shadow:var(--sh)}
+  .card:hover{box-shadow:0 2px 4px rgba(26,34,51,.06),0 24px 50px rgba(26,34,51,.16)}
+  .card .i3d{margin-bottom:24px}
+  .card p{color:var(--muted)}
+  .card h3{font-size:21px}
+  .pain{background:linear-gradient(180deg,#fff,var(--bg))}
+  .pain .card{border-top:5px solid var(--red)}
+  .solution .card{border-top:5px solid var(--blue)}
+
+  /* ---------- Mahsulotlar ---------- */
+  .products{margin-top:96px}
+  .ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
+  .ptop h3{font-size:clamp(24px,2.8vw,34px);margin:0}
+  .tabs{display:inline-flex;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--sh)}
+  .tabs button{font:800 15px 'Montserrat',sans-serif;border:0;background:none;padding:11px 22px;border-radius:999px;cursor:pointer;color:var(--muted);transition:all .25s}
+  .tabs button.act{background:linear-gradient(150deg,var(--blue-l),var(--blue));color:#fff;box-shadow:0 4px 0 var(--blue-d),0 8px 14px rgba(26,71,164,.3)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+  .pgrid[hidden]{display:none}
+  .prod{background:#fff;border-radius:22px;box-shadow:var(--sh);cursor:zoom-in;border:0;text-align:left;font:inherit;color:inherit;padding:0;opacity:0;transform:translateY(30px)}
+  .prod.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .prod .stage{height:200px;display:grid;place-items:center;position:relative;transform-style:preserve-3d;border-radius:22px 22px 0 0;
+               background:radial-gradient(ellipse 60% 18% at 50% 88%,rgba(26,71,164,.16),transparent 70%),radial-gradient(circle at 50% 45%,#EEF3FD 0,#fff 62%)}
+  .muz .prod .stage{background:radial-gradient(ellipse 60% 18% at 50% 88%,rgba(26,71,164,.18),transparent 70%),radial-gradient(circle at 50% 45%,#E3F0FF 0,#fff 62%)}
+  .prod .stage img{max-height:160px;max-width:80%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(26,34,51,.22));
+               transform:translateZ(20px);transition:transform .5s cubic-bezier(.3,1.5,.5,1),filter .4s}
+  .prod:hover .stage img{transform:translateZ(80px) translateY(-14px) scale(1.16) rotate(-4deg);filter:drop-shadow(0 26px 22px rgba(26,34,51,.32))}
+  .prod .stage .ico{width:70px;height:70px;stroke-width:1.4;color:#B9C6E2;transform:translateZ(20px)}
+  .prod .t{padding:14px 18px 18px;transform:translateZ(16px)}
+  .prod b{display:block;font-family:'Montserrat',sans-serif;font-size:17px}
+  .prod span{font-size:14px;color:var(--muted)}
+  .prod .zoom{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);
+              box-shadow:0 4px 10px rgba(26,34,51,.14);opacity:0;transform:translateZ(40px) scale(.6);transition:all .3s}
+  .prod .zoom .ico{width:18px;height:18px}
+  .prod:hover .zoom{opacity:1;transform:translateZ(40px) scale(1)}
+  .center{text-align:center;margin-top:48px}
+
+  /* ---------- Mahsulot oynasi ---------- */
+  .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;visibility:hidden}
+  .modal.open{visibility:visible}
+  .modal .bd{position:absolute;inset:0;background:rgba(17,26,46,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+  .modal.open .bd{opacity:1}
+  .mbox{position:relative;background:#fff;border-radius:30px;width:min(860px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1.1fr 1fr;
+        box-shadow:0 40px 90px rgba(0,0,0,.35);opacity:0;transform:scale(.9) translateY(20px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+  .modal.open .mbox{opacity:1;transform:none}
+  .mstage{perspective:900px;display:grid;place-items:center;min-height:420px;border-radius:30px 0 0 30px;
+          background:radial-gradient(ellipse 55% 12% at 50% 90%,rgba(26,71,164,.2),transparent 70%),radial-gradient(circle at 50% 42%,#E8EFFD 0,#fff 66%)}
+  .mstage img{max-height:340px;max-width:82%;object-fit:contain;filter:drop-shadow(0 30px 26px rgba(26,34,51,.3));transition:transform .15s linear;will-change:transform}
+  .mstage img.fly{transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+  .mstage .ico{width:130px;height:130px;stroke-width:1.2;color:#B9C6E2}
+  .minfo{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+  .minfo h3{font-size:34px;margin-bottom:4px}
+  .minfo .sz{color:var(--muted);font-size:18px}
+  .life{margin:28px 0 8px;border-radius:20px;padding:20px 22px;color:#fff;display:flex;align-items:center;gap:16px;
+        background:linear-gradient(150deg,var(--blue-l),var(--blue) 60%,var(--blue-d));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 0 var(--blue-d),0 16px 26px rgba(26,71,164,.3)}
+  .life .ico{width:38px;height:38px;stroke-width:1.8}
+  .life small{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .life b{font-family:'Montserrat',sans-serif;font-size:26px;line-height:1.2}
+  .note{font-size:14px;color:var(--muted);margin-bottom:26px}
+  .minfo .btn{align-self:flex-start}
+  .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:2;color:var(--ink);transition:transform .25s}
+  .x:hover{transform:rotate(90deg)}
+  .nav{position:absolute;top:50%;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.15);z-index:2;color:var(--blue);transform:translateY(-50%)}
+  .nav.prev{left:14px}.nav.next{left:calc(52.4% - 58px)}
+
+  /* ---------- 4. Nega biz ---------- */
+  .why{background:#fff}
+  .why .wrap{display:grid;grid-template-columns:.9fr 1.3fr;gap:60px;align-items:start}
+  .why .scene{padding:0;position:sticky;top:110px}
+  .why .photo3d{transform:rotateY(12deg) rotateX(4deg);box-shadow:-30px 40px 70px rgba(26,34,51,.25),0 0 0 8px #fff}
+  .why .scene:hover .photo3d{transform:rotateY(3deg) rotateX(1deg) scale(1.02)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .why-grid .card{padding:26px 24px;background:var(--bg);box-shadow:none;border:1px solid var(--line)}
+  .why-grid .card:hover{background:#fff;box-shadow:var(--sh)}
+  .why-grid .i3d{width:56px;height:56px;border-radius:17px;margin-bottom:18px}
+  .why-grid .i3d .ico{width:27px;height:27px}
+  .stat{grid-column:1/-1;display:flex;align-items:center;gap:24px;color:#fff;border:0!important;
+        background:linear-gradient(140deg,var(--blue-l),var(--blue) 55%,var(--blue-d))!important;box-shadow:0 8px 0 var(--blue-d),0 24px 40px rgba(26,71,164,.3)!important}
+  .stat h3{color:#fff;font-size:clamp(22px,2.4vw,28px)}
+  .stat h3 .big{display:block;font-size:clamp(46px,5vw,64px);line-height:1;letter-spacing:-.02em}
+  .stat p{color:rgba(255,255,255,.88)!important}
+  .stat .i3d{background:#fff;color:var(--blue);margin:0!important;width:80px!important;height:80px!important;border-radius:24px}
+  .stat .i3d .ico{width:40px!important;height:40px!important}
+
+  /* ---------- 5. Otziv ---------- */
+  .quote{background:#fff;border-radius:30px;padding:56px 60px;box-shadow:var(--sh);max-width:900px;margin:0 auto;text-align:center}
+  .quote .qm{width:72px;height:72px;margin:0 auto 22px;border-radius:50%}
+  .quote .qm .ico{width:34px;height:34px}
+  .quote blockquote{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(24px,3.2vw,38px);line-height:1.3;letter-spacing:-.01em}
+  .quote p{margin-top:22px;color:var(--muted);font-size:18px}
+  .reviews h2,.reviews h3.sub{text-align:center;margin-left:auto;margin-right:auto}
+  .reviews h3.sub{font-size:clamp(22px,2.6vw,30px);margin:80px auto 30px;max-width:760px}
+  .reviews{background:linear-gradient(180deg,var(--bg),#fff 40%,var(--bg))}
+
+  /* ---------- Videolar ---------- */
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;perspective:1400px}
+  .vcard{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#111;color:#fff;text-align:left;font:inherit;
+         box-shadow:0 0 0 6px #fff,0 26px 50px rgba(26,34,51,.25)}
+  .vcard video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .vcard:hover video{transform:scale(1.06)}
+  .vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,20,45,.85));pointer-events:none}
+  .vcap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;font-size:14px;line-height:1.45;opacity:.95}
+  .vcap b{display:block;font-family:'Montserrat',sans-serif;font-size:17px;line-height:1.25;margin-bottom:4px}
+  .play{position:absolute;left:50%;top:42%;z-index:2;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;display:grid;place-items:center;
+        background:linear-gradient(180deg,#EE1E4C,var(--red));box-shadow:0 5px 0 var(--red-d),0 14px 28px rgba(217,8,56,.45);transform:translateZ(60px);transition:transform .3s}
+  .play::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:ring 2s ease-out infinite}
+  @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+  .play .ico{width:28px;height:28px;fill:#fff;stroke:#fff;margin-left:4px}
+  .vcard:hover .play{transform:translateZ(60px) scale(1.12)}
+  .vmodal .mbox{display:block;width:auto;background:#000;border-radius:26px;overflow:hidden}
+  .vmodal video{display:block;max-height:calc(100vh - 60px);max-width:calc(100vw - 40px);aspect-ratio:9/16;background:#000}
+  @media (max-width:960px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.vgrid{gap:14px}.vcap{font-size:12.5px;left:12px;right:12px;bottom:12px}.vcap b{font-size:14.5px}.play{width:56px;height:56px;margin:-28px 0 0 -28px}}
+
+  /* ---------- 6. Taklif (yagona qizil blok) ---------- */
+  .offer{background:radial-gradient(circle at 85% 10%,#F2365F 0,transparent 45%),linear-gradient(160deg,var(--red),var(--red-d));color:#fff;overflow:hidden}
+  .offer h2{color:#fff}
+  .offer .intro{font-size:21px;max-width:760px;margin:-18px 0 48px;opacity:.95}
+  .offer .intro b{display:block;font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.4vw,40px);margin-top:8px;opacity:1}
+  .offer .card{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px rgba(80,0,20,.25);backdrop-filter:blur(4px)}
+  .offer .card h3{color:#fff}
+  .offer .card p{color:rgba(255,255,255,.9)}
+  .offer .card p.big{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:800;color:#fff;line-height:1.2}
+  .offer .i3d{background:#fff;color:var(--red);box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 12px 22px rgba(80,0,20,.3)}
+  .offer .btn{background:#fff;color:var(--red);box-shadow:0 6px 0 #E6C9CF,0 16px 28px rgba(80,0,20,.35)}
+
+  /* ---------- 7. Savol-javob ---------- */
+  .faq{max-width:880px}
+  details{background:#fff;border-radius:20px;margin-bottom:14px;box-shadow:var(--sh);transition:transform .25s}
+  details:hover{transform:translateX(6px)}
+  summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary .pm{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(150deg,var(--blue-l),var(--blue-d));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 5px 10px rgba(26,71,164,.3);transition:transform .3s}
+  summary .pm .ico{width:20px;height:20px;stroke-width:2.6}
+  details[open] summary .pm{transform:rotate(135deg);background:linear-gradient(150deg,#F2365F,var(--red-d))}
+  .ans{padding:0 26px 24px;color:var(--muted)}
+  table{border-collapse:separate;border-spacing:0;width:100%;max-width:480px;margin-top:16px;font-size:15.5px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  th{color:#fff;font-weight:600;background:var(--blue)}
+  td:last-child,th:last-child{text-align:right;font-weight:600;color:var(--ink)}
+
+  /* ---------- 8. Ariza ---------- */
+  .apply{background:#fff;scroll-margin-top:72px}
+  .apply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .apply p.lead{font-size:20px;color:var(--muted)}
+  form{background:var(--bg);border-radius:28px;padding:40px;box-shadow:var(--sh)}
+  label{display:block;font-weight:600;margin-bottom:8px}
+  input{width:100%;font:inherit;padding:16px 18px;border-radius:14px;border:1.5px solid #DCD2C9;background:#fff;margin-bottom:22px;color:var(--ink);box-shadow:inset 0 2px 4px rgba(26,34,51,.05);transition:border-color .2s,box-shadow .2s}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,71,164,.15)}
+  form .btn{width:100%;justify-content:center}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.8);padding:44px 0;font-size:15.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+  footer a{color:#fff;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .row{display:flex;align-items:center;gap:10px}
+  footer .ico{width:20px;height:20px;color:#fff}
+
+  @media (max-width:960px){
+    section{padding:72px 0}
+    .hero .wrap,.why .wrap,.apply .wrap{grid-template-columns:1fr;gap:40px}
+    .hero{padding:36px 0 70px}
+    .g3,.g4{grid-template-columns:1fr 1fr}
+    .why .scene{position:static;max-width:460px}
+    .mbox{grid-template-columns:1fr}
+    .mstage{min-height:300px;border-radius:30px 30px 0 0}
+    .mstage img{max-height:250px}
+    .nav.next{left:auto;right:14px}
+    .nav{top:150px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .g3,.g4,.why-grid{grid-template-columns:1fr}
+    .badges{grid-template-columns:1fr}
+    .pgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .prod .stage{height:150px}.prod .stage img{max-height:120px}
+    .quote{padding:36px 24px}
+    form{padding:26px}
+    .minfo{padding:28px 24px}
+    .minfo h3{font-size:28px}
+    header .btn{padding:9px 16px;font-size:14px}
+    .logo{width:118px}
+    .stat{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv,.prod{opacity:1!important;transform:none!important}
+    .ico.draw,.badges .chk .ico{stroke-dashoffset:0!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Chiziqli SVG belgilar (pathLength=100 — chizilish animatsiyasi uchun) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="100" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path pathLength="100" d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path pathLength="100" d="M9 14 4 9l5-5"/><path pathLength="100" d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path pathLength="100" d="M1 4h14v12H1zM15 8h4l4 4v4h-8"/><circle pathLength="100" cx="6" cy="18" r="2"/><circle pathLength="100" cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path pathLength="100" d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path pathLength="100" d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle pathLength="100" cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle pathLength="100" cx="12" cy="12" r="9"/><path pathLength="100" d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path pathLength="100" d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path pathLength="100" d="M4 20 8 4M20 20 16 4M12 5v2M12 10.5v2.5M12 16.5v3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path pathLength="100" d="M14 3H6v18h12V7z"/><path pathLength="100" d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect pathLength="100" x="3" y="5" width="18" height="16" rx="2"/><path pathLength="100" d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path pathLength="100" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path pathLength="100" d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle pathLength="100" cx="9" cy="8" r="3.5"/><path pathLength="100" d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><path pathLength="100" d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c2 .7 3.3 2.6 3.5 5.3"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path pathLength="100" d="M4 10v10h16V10"/><path pathLength="100" d="M2 10l2-6h16l2 6c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3z"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect pathLength="100" x="2" y="6" width="20" height="12" rx="2"/><circle pathLength="100" cx="12" cy="12" r="2.5"/><path pathLength="100" d="M6 10v4M18 10v4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path pathLength="100" d="M21 8 12 3 3 8v8l9 5 9-5z"/><path pathLength="100" d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path pathLength="100" d="M9 7H5v6h4v-1c0 2-1 3.5-3 4M19 7h-4v6h4v-1c0 2-1 3.5-3 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2h4v3l2 3v13H8V8l2-3z"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/><path d="M9 19h6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Sano Milk"><img src="logo/sano-milk-logo-qizil-shaffof.png" alt="Sano Milk" width="640" height="195"></a>
+    <a href="#ariza" class="btn js-ariza">Ariza qoldirish</a>
+  </div>
+</header>
+
+<!-- 1. Birinchi ekran -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Bozorga bormang: sut mahsuloti do'koningizga <span class="hl">zavod narxida</span> keladi</h1>
+      <p class="lead">Biz Sano Milk zavodining Denov tumani bo'yicha rasmiy dillerimiz. Haftasiga 2 marta mashinada do'koningizga kelamiz. Sotilmagan mahsulotni qaytarib olamiz.</p>
+      <a href="#ariza" class="btn js-ariza">Ariza qoldirish <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <ul class="badges">
+        <li><span class="chk"><svg class="ico"><use href="#i-check"/></svg></span>250 dan ortiq do'kon</li>
+        <li><span class="chk"><svg class="ico"><use href="#i-check"/></svg></span>Haftasiga 2 marta</li>
+        <li><span class="chk"><svg class="ico"><use href="#i-check"/></svg></span>Sotilmagani qaytariladi</li>
+        <li><span class="chk"><svg class="ico"><use href="#i-check"/></svg></span>Zavod narxida</li>
+      </ul>
+    </div>
+    <div class="scene">
+      <div class="photo3d">
+        <picture>
+          <source media="(max-width:600px)" srcset="sayt-rasmlar/01-birinchi-ekran-mobil.jpg">
+          <img src="sayt-rasmlar/01-birinchi-ekran.jpg" alt="Sano Milk mashinasi" width="1280" height="720">
+        </picture>
+      </div>
+      <img class="float f1" src="mahsulot-katalogi/kesilgan/sut/kefir-3-2-900g.png" alt="">
+      <img class="float f2" src="mahsulot-katalogi/kesilgan/sut/smetana-25-380g.png" alt="">
+      <img class="float f3" src="mahsulot-katalogi/kesilgan/sut/qaymoq-45-stakan.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- 2. Muammo -->
+<section class="pain">
+  <div class="wrap">
+    <h2 class="rv">Bu holat sizga tanishmi?</h2>
+    <div class="grid g3">
+      <div class="card tilt rv">
+        <div class="i3d red"><svg class="ico draw a-shake"><use href="#i-trash"/></svg></div>
+        <h3 class="z1">Mahsulot sotilmay qoldi.</h3>
+        <p class="z1">Muddati o'tdi, mahsulotni tashlab yubordingiz. Zarar esa o'zingizning cho'ntagingizdan chiqdi.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d red"><svg class="ico draw a-tick"><use href="#i-clock"/></svg></div>
+        <h3 class="z1">Yetkazib beruvchi uzoq muddatda keladi.</h3>
+        <p class="z1">Javon bo'sh turadi. Xaridor kefir so'rab kiradi va qo'shni do'konga ketadi.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d red"><svg class="ico draw a-bob"><use href="#i-road"/></svg></div>
+        <h3 class="z1">Mahsulot uchun bozorga o'zingiz borasiz.</h3>
+        <p class="z1">Bu yo'l puli va vaqt. Siz yo'qligingizda do'konni boshqa odam qarab turadi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Yechim -->
+<section class="solution">
+  <div class="wrap">
+    <h2 class="rv">Bu uchala tashvishni <span class="hl">biz o'z zimmamizga</span> olamiz</h2>
+    <div class="grid g4">
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-spin"><use href="#i-return"/></svg></div>
+        <h3 class="z1">Sotilmagani qaytariladi</h3>
+        <p class="z1">Muddati o'tgan yoki sotilmay qolgan mahsulotni qaytarib olamiz. Zarar sizga tushmaydi.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-drive"><use href="#i-truck"/></svg></div>
+        <h3 class="z1">Haftasiga 2 marta kelamiz</h3>
+        <p class="z1">Mashinamiz do'konlarni muntazam aylanib chiqadi. Javoningiz uzoq bo'sh turmaydi.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-bob"><use href="#i-store"/></svg></div>
+        <h3 class="z1">Do'koningizgacha olib kelamiz</h3>
+        <p class="z1">Mahsulotni do'kon eshigi oldida topshiramiz. Bozorga borish shart emas.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-swing"><use href="#i-tag"/></svg></div>
+        <h3 class="z1">Zavod narxida</h3>
+        <p class="z1">Mahsulotni zavod narxida beramiz. Ustiga ustama qo'ymaymiz.</p>
+      </div>
+    </div>
+
+    <div class="products">
+      <div class="ptop rv">
+        <h3>Do'koningizga olib keladigan mahsulotlar</h3>
+        <div class="tabs" role="tablist">
+          <button class="act" data-tab="sut" role="tab">Sut mahsulotlari</button>
+          <button data-tab="muz" role="tab">Muzqaymoqlar</button>
+        </div>
+      </div>
+      <div class="pgrid" id="sut"></div>
+      <div class="pgrid muz" id="muz" hidden></div>
+      <div class="center"><a href="#ariza" class="btn js-ariza">Narxlar ro'yxatini olish <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Nega aynan biz -->
+<section class="why">
+  <div class="wrap">
+    <div class="scene rv">
+      <div class="photo3d"><img src="sayt-rasmlar/04-dokon-sano-milk.jpg" alt="Sano Milk mahsulotlari sotiladigan do'kon" width="960" height="960" loading="lazy"></div>
+    </div>
+    <div>
+      <h2 class="rv">Biz bilan ishlash <span class="hl">xavfsiz</span></h2>
+      <div class="why-grid">
+        <div class="card tilt rv">
+          <div class="i3d"><svg class="ico draw a-flip"><use href="#i-doc"/></svg></div>
+          <h3 class="z1">Denov tumanidagi yagona rasmiy diller</h3>
+          <p class="z1">Sano Milk zavodi bilan yozma shartnomamiz bor. Mahsulot to'g'ridan-to'g'ri zavoddan keladi.</p>
+        </div>
+        <div class="card tilt rv">
+          <div class="i3d"><svg class="ico draw a-bob"><use href="#i-calendar"/></svg></div>
+          <h3 class="z1">2 yildan beri ishlaymiz</h3>
+          <p class="z1">Denov tumanida 2 yildan beri do'konlarga mahsulot yetkazamiz. Oltinsoy va Sariosiyoda ham mijozlarimiz bor.</p>
+        </div>
+        <div class="card tilt rv">
+          <div class="i3d"><svg class="ico draw a-pulse"><use href="#i-shield"/></svg></div>
+          <h3 class="z1">Zarar sizga tushmaydi</h3>
+          <p class="z1">Sotilmagan mahsulotni qaytarib olamiz. Bu birinchi kundan amal qiladi.</p>
+        </div>
+        <div class="card tilt rv">
+          <div class="i3d"><svg class="ico draw a-bob"><use href="#i-users"/></svg></div>
+          <h3 class="z1">Do'kon egalari bizni bir-biriga tavsiya qiladi</h3>
+          <p class="z1">Yangi mijozlarimizning bir qismi tanish do'kon egasining tavsiyasi bilan keladi.</p>
+        </div>
+        <div class="card tilt rv stat">
+          <div class="i3d"><svg class="ico draw a-pulse"><use href="#i-shop"/></svg></div>
+          <div class="z1">
+            <h3><span class="big">250 dan ortiq</span> do'kon biz bilan ishlaydi</h3>
+            <p>Mahalla do'konlari ham, supermarketlar ham bizdan muntazam mahsulot oladi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Zavod haqida: ishonch va fikr (videolar + otziv) -->
+<section class="reviews">
+  <div class="wrap">
+    <h2 class="rv">Zavodimiz haqida: <span class="hl">insonlarning ishonchi</span> va fikri</h2>
+    <div class="vgrid">
+      <button class="vcard tilt rv" data-v="zavod-ichi">
+        <video muted loop playsinline preload="none" poster="sayt-videolar/zavod-ichi.jpg" src="sayt-videolar/zavod-ichi.mp4"></video>
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="vcap z2"><b>Video: mahsulot qayerda tayyorlanadi</b>Sano Milk zavodidan qisqa lavha.</span>
+      </button>
+      <button class="vcard tilt rv" data-v="zavodga-mehmonlar">
+        <video muted loop playsinline preload="none" poster="sayt-videolar/zavodga-mehmonlar.jpg" src="sayt-videolar/zavodga-mehmonlar.mp4"></video>
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="vcap z2"><b>Zavodga mehmonlar</b>Mahsulotni o'z ko'zi bilan ko'rib, tatib ko'rishdi.</span>
+      </button>
+      <button class="vcard tilt rv" data-v="zavod-mashinalari">
+        <video muted loop playsinline preload="none" poster="sayt-videolar/zavod-mashinalari.jpg" src="sayt-videolar/zavod-mashinalari.mp4"></video>
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="vcap z2"><b>Zavod mashinalari</b>Mahsulot zavoddan to'g'ridan-to'g'ri yo'lga chiqadi.</span>
+      </button>
+      <button class="vcard tilt rv" data-v="mahsulot-yuklanmoqda">
+        <video muted loop playsinline preload="none" poster="sayt-videolar/mahsulot-yuklanmoqda.jpg" src="sayt-videolar/mahsulot-yuklanmoqda.mp4"></video>
+        <span class="play"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="vcap z2"><b>Mashinamizdagi mahsulot</b>Do'koningizga shu holatda yetib keladi.</span>
+      </button>
+    </div>
+    <h3 class="rv sub">Biz bilan ishlayotgan do'kon egalari nima deydi</h3>
+    <figure class="quote tilt rv">
+      <div class="i3d red qm"><svg class="ico draw a-bob"><use href="#i-quote"/></svg></div>
+      <blockquote class="z1">«Siz vaqti-vaqtida kelib turasiz, ular esa uzoq muddatda keladi.»</blockquote>
+      <p class="z1">Oldin boshqa yetkazib beruvchidan olgan, keyin bizga o'tgan.</p>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. Taklif -->
+<section class="offer">
+  <div class="wrap">
+    <h2 class="rv">Birinchi yetkazib berishni xavfsiz sinab ko'ring</h2>
+    <p class="intro rv">Birinchi partiyani oling va javoningizga qo'ying. Sotilmay qolganini to'liq qaytarib olamiz. <b>Siz zarar ko'rmaysiz.</b></p>
+    <div class="grid g3">
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-swing"><use href="#i-tag"/></svg></div>
+        <h3 class="z1">Narx</h3>
+        <p class="z1">Zavod narxida, ustamasiz. Narxlarni zavod belgilaydi va ular o'zgarib turadi. Shuning uchun yangi narxlar ro'yxatini qo'ng'iroqda aytamiz.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-flip"><use href="#i-cash"/></svg></div>
+        <h3 class="z1">To'lov</h3>
+        <p class="z1">Naqd pulda yoki nasiyaga. Nasiya shartlarini siz bilan alohida kelishamiz.</p>
+      </div>
+      <div class="card tilt rv">
+        <div class="i3d"><svg class="ico draw a-bob"><use href="#i-box"/></svg></div>
+        <h3 class="z1">Eng kam buyurtma</h3>
+        <p class="z1 big">Kamida 1 korobka.</p>
+      </div>
+    </div>
+    <div class="center rv"><a href="#ariza" class="btn js-ariza">Sinab ko'rish uchun ariza qoldirish <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 7. Savol-javob -->
+<section class="questions">
+  <div class="wrap">
+    <h2 class="rv">Ko'p beriladigan savollar</h2>
+    <div class="faq">
+      <details class="rv">
+        <summary>Mahsulot sifati qanday? <span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Sut mahsulotlarining saqlash muddati cheklangan. Shuning uchun biz haftasiga 2 marta yangi mahsulot olib kelamiz. Muddati o'tganini esa qaytarib olamiz.</div>
+      </details>
+      <details class="rv">
+        <summary>Necha kunda bir kelasiz? <span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Denov tumanida haftasiga 2 marta. Mashinalarimiz har kuni yo'lda, har birining o'z liniyasi bor. Do'koningiz qaysi liniyaga tushishini va qaysi kunlari kelishimizni qo'ng'iroqda aytamiz.</div>
+      </details>
+      <details class="rv">
+        <summary>Mahsulotning saqlash muddati necha kun? <span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Muddat mahsulot zavodda qadoqlangan kundan boshlab hisoblanadi.
+          <table>
+            <tr><th>Mahsulot</th><th>Saqlash muddati</th></tr>
+            <tr><td>Ayron</td><td>60 kun (zavod qadog'ida)</td></tr>
+            <tr><td>Rulet</td><td>15 kun</td></tr>
+            <tr><td>Kefir, ko'za kefir</td><td>10 kun</td></tr>
+            <tr><td>Yogurt</td><td>10 kun</td></tr>
+            <tr><td>Moloko (sut)</td><td>10 kun</td></tr>
+            <tr><td>Tvorog</td><td>7 kun</td></tr>
+            <tr><td>Chakki qatiq</td><td>5 kun</td></tr>
+            <tr><td>Smetana</td><td>5 kun</td></tr>
+            <tr><td>Qaymoq</td><td>5 kun</td></tr>
+          </table>
+        </div>
+      </details>
+      <details class="rv">
+        <summary>Sotilmay qolsa nima bo'ladi? <span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Mahsulotni qaytarib olamiz va uning pulini sizga to'liq qaytaramiz. Zarar sizga tushmaydi.</div>
+      </details>
+      <details class="rv">
+        <summary>Qaysi hududlarga yetkazasiz? <span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+        <div class="ans">Asosan Surxondaryo viloyatining Denov tumani bo'ylab yetkazamiz. Oltinsoy va Sariosiyo tumanlariga ham vaqti-vaqti bilan yetkazib turamiz. Bu tumanlarda qatnov kunlarini siz bilan alohida kelishamiz.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Ariza -->
+<section class="apply" id="ariza">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Ariza qoldiring — <span class="hl">o'zimiz sizga qo'ng'iroq qilamiz</span></h2>
+      <p class="lead">Ma'lumotlaringizni yozing.</p>
+    </div>
+    <!-- Hozircha faqat ko'rinish: forma hech qayerga yubormaydi. Keyingi darsda jadvalga ulanadi. -->
+    <form id="ariza-forma" class="rv" novalidate>
+      <label for="ism">Ismingiz</label>
+      <input id="ism" name="ism" type="text" placeholder="masalan: Akmal" autocomplete="name">
+      <label for="tel">Telefon raqamingiz</label>
+      <input id="tel" name="telefon" type="tel" placeholder="+998 __ ___ __ __" autocomplete="tel">
+      <button type="submit" class="btn">Ariza qoldirish</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><img class="flogo" src="logo/sano-milk-logo-oq-kesilgan.png" alt="Sano Milk" width="640" height="195"></div>
+    <div>Sano Milk — Denov tumani bo'yicha rasmiy diller</div>
+    <div class="row"><svg class="ico"><use href="#i-phone"/></svg>
+      <span>Telefon: <a href="tel:+998883500022">+998 88 350 00 22</a> · <a href="tel:+998951734404">+998 95 173 44 04</a></span></div>
+    <div class="row"><svg class="ico"><use href="#i-send"/></svg>
+      <span>Telegram: <a href="https://t.me/sano_milk_denov" target="_blank" rel="noopener">@sano_milk_denov</a></span></div>
+  </div>
+</footer>
+
+<!-- Mahsulot oynasi -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="bd" data-close></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="x" data-close aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <button class="nav prev" aria-label="Oldingi"><svg class="ico"><use href="#i-left"/></svg></button>
+    <button class="nav next" aria-label="Keyingi"><svg class="ico"><use href="#i-right"/></svg></button>
+    <div class="mstage" id="m-stage"></div>
+    <div class="minfo">
+      <h3 id="m-name"></h3>
+      <div class="sz" id="m-size"></div>
+      <div id="m-life"></div>
+      <a href="#ariza" class="btn js-ariza">Ariza qoldirish <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Video oynasi -->
+<div class="modal vmodal" id="vmodal" aria-hidden="true">
+  <div class="bd" data-vclose></div>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="Video">
+    <button class="x" data-vclose aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <video id="vplayer" controls playsinline></video>
+  </div>
+</div>
+
+<script>
+  /* ---------- Videolar: ustiga kelganda ovozsiz o'ynaydi, bosilganda ovozli katta oynada ochiladi ---------- */
+  var vmodal = document.getElementById('vmodal'), vplayer = document.getElementById('vplayer');
+  document.querySelectorAll('.vcard').forEach(function(c){
+    var v = c.querySelector('video');
+    c.addEventListener('mouseenter', function(){ v.play().catch(function(){}); });
+    c.addEventListener('mouseleave', function(){ v.pause(); });
+    c.addEventListener('click', function(){
+      v.pause();
+      vplayer.src = 'sayt-videolar/'+c.dataset.v+'.mp4';
+      vplayer.poster = 'sayt-videolar/'+c.dataset.v+'.jpg';
+      vmodal.classList.add('open'); vmodal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+      vplayer.play().catch(function(){});
+    });
+  });
+  function vclose(){ vplayer.pause(); vplayer.removeAttribute('src'); vplayer.load(); vmodal.classList.remove('open'); vmodal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  vmodal.addEventListener('click', function(e){ if(e.target.closest('[data-vclose]')) vclose(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && vmodal.classList.contains('open')) vclose(); });
+
+  /* ---------- Mahsulotlar: [nomi, hajmi/turi, rasm, saqlash muddati] ---------- */
+  var S = 'mahsulot-katalogi/kesilgan/sut/', M = 'mahsulot-katalogi/kesilgan/muzqaymoq/';
+  var sut = [
+    ['Ayron','400 g','ayron-400g-stakan.png',"60 kun (zavod qadog'ida)"],
+    ['Ayron','800 g','ayron-800g-butilka.png',"60 kun (zavod qadog'ida)"],
+    ['Chakki qatiq','1 kg','chakki-qatiq-1kg.png','5 kun'],
+    ['Kefir','0,5 l · 1%','kefir-1-0-5l.png','10 kun'],
+    ['Kefir','900 g · 1%','kefir-1-900g.png','10 kun'],
+    ['Kefir','0,5 l · 3,2%','kefir-3-2-0-5l.png','10 kun'],
+    ['Kefir','900 g · 3,2%','kefir-3-2-900g.png','10 kun'],
+    ["Ko'za kefir",'500 g · 4,2%','koza-kefir-500g.png','10 kun'],
+    ['Qaymoq','380 g · 45%','qaymoq-380g.png','5 kun'],
+    ['Qaymoq','200 g · 45%','qaymoq-45-200g.png','5 kun'],
+    ['Qaymoq','45%','qaymoq-45-stakan.png','5 kun'],
+    ['Smetana','200 g','smetana-200g.png','5 kun'],
+    ['Smetana','380 g · 25%','smetana-25-380g.png','5 kun'],
+    ['Smetana','380 g','smetana-380g.png','5 kun'],
+    ['Moloko (sut)','220 g',null,'10 kun'],
+    ['Moloko (sut)','450 g',null,'10 kun'],
+    ['Tvorog','200 g · 5–9%','tvorog-200g.png','7 kun'],
+    ['Yogurt','Sut mahsuloti','yogurt.png','10 kun'],
+    ['Rulet','Orasida kremi bor','rulet.png','15 kun']
+  ].map(function(p){ return {n:p[0], s:p[1], img:p[2] && S+p[2], life:p[3]}; });
+  var muz = [
+    ['Akhmedov',"Plombir, cho'pli",'akhmedov.png'],
+    ['Ice Tropic','Mevali plombir','ice-tropic.png'],
+    ['Istoriya','Plombir, shakarli vafli rojokda · 85 g','istoriya-rozhok.png'],
+    ['KeyKey','Muzqaymoq','keykey.png'],
+    ['Kiwi','Qaymoqli-mevali muzqaymoq','kiwi.png'],
+    ['Leningradskoe','Plombir','leningradskoe.png'],
+    ['Leopard','Shokoladli muzqaymoq','leopard.png'],
+    ['Magnad','Double Caramel','magnad.png'],
+    ['Maximum',"Yeryong'oqli shokolad glazurda",'maximum.png'],
+    ['Moments','Shokolad glazurdagi plombir','moments.png'],
+    ['Monaco','Muzqaymoq','monaco.png'],
+    ['Objora','Plombir','obzhora.png'],
+    ['Oneo','Shokolad glazurdagi muzqaymoq','oneo.png'],
+    ['Pancake','Biskvitli muzqaymoq','pancake.png'],
+    ['Plombir','Muzqaymoq','plombir-ayiq.png'],
+    ['Saber Chocolate','Proteinli, shakarsiz','saber-chocolate.png'],
+    ['Saber Eskimo',"4 xil ta'm",'saber-eskimo.png'],
+    ['Saber Italian Cookies','Idishdagi muzqaymoq','saber-italian-cookies.png'],
+    ['Saber Sandwich','Premium muzqaymoq','saber-sandwich.png'],
+    ['Saber Vanilla','Shakarsiz','saber-vanilla.png'],
+    ['Sano Bricket','Plombir muzqaymoq','sano-bricket.png'],
+    ['Snicknays','Shokolad glazurdagi muzqaymoq','snicknays.png'],
+    ['SSSR','Plombir','sssr.png'],
+    ['Super Grand','Quyultirilgan sutli, vafli rojokda','super-grand.png'],
+    ['Twist','Plombir, vafli rojokda','twist.png']
+  ].map(function(p){ return {n:p[0], s:p[1], img:M+p[2], life:null}; });
+  var LISTS = {sut:sut, muz:muz};
+
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function draw(id){
+    document.getElementById(id).innerHTML = LISTS[id].map(function(p,i){
+      var pic = p.img ? '<img src="'+p.img+'" alt="'+esc(p.n+' '+p.s)+'" loading="lazy">'
+                      : '<svg class="ico"><use href="#i-bottle"/></svg>';
+      return '<button class="prod tilt" data-list="'+id+'" data-i="'+i+'">'+
+               '<div class="stage">'+pic+'<span class="zoom"><svg class="ico"><use href="#i-zoom"/></svg></span></div>'+
+               '<div class="t"><b>'+esc(p.n)+'</b><span>'+esc(p.s)+'</span></div></button>';
+    }).join('');
+  }
+  draw('sut'); draw('muz');
+
+  /* ---------- Tablar ---------- */
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('act', x===b); });
+      ['sut','muz'].forEach(function(id){ document.getElementById(id).hidden = (id!==b.dataset.tab); });
+      revealProducts(document.getElementById(b.dataset.tab));
+    });
+  });
+
+  /* ---------- Chiqib kelish (scroll) ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  function revealProducts(grid){
+    var items = grid.querySelectorAll('.prod');
+    var pio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var el=e.target, k=[].indexOf.call(items, el)%5;
+          setTimeout(function(){ el.classList.add('in'); }, k*70);
+          pio.unobserve(el);
+        }
+      });
+    }, {threshold:.1});
+    items.forEach(function(el){ pio.observe(el); });
+  }
+  revealProducts(document.getElementById('sut'));
+
+  /* ---------- 3D egilish (sichqoncha bilan) ---------- */
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function addGlare(el){ if(!el.querySelector(':scope > .glare')){ var g=document.createElement('span'); g.className='glare'; el.appendChild(g); } }
+  document.addEventListener('pointermove', function(e){
+    if(!fine) return;
+    var el = e.target.closest && e.target.closest('.tilt');
+    document.querySelectorAll('.tilt.on').forEach(function(t){ if(t!==el) leave(t); });
+    if(!el || !el.classList.contains('in') && el.classList.contains('rv')) return;
+    addGlare(el);
+    var r = el.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+    var max = el.classList.contains('prod') ? 16 : 9;
+    el.classList.add('on');
+    el.style.transform = 'perspective(900px) rotateX('+((.5-y)*max)+'deg) rotateY('+((x-.5)*max)+'deg) translateZ(14px) scale(1.02)';
+    el.style.setProperty('--gx', x*100+'%'); el.style.setProperty('--gy', y*100+'%');
+  });
+  function leave(t){ t.classList.remove('on'); t.style.transform=''; }
+  document.addEventListener('pointerleave', function(){ document.querySelectorAll('.tilt.on').forEach(leave); });
+
+  /* ---------- Mahsulot oynasi ---------- */
+  var modal = document.getElementById('modal'), stage = document.getElementById('m-stage');
+  var cur = {list:null, i:0}, lastBtn = null;
+  function fill(p){
+    stage.innerHTML = p.img ? '<img src="'+p.img+'" alt="'+esc(p.n+' '+p.s)+'">' : '<svg class="ico"><use href="#i-bottle"/></svg>';
+    document.getElementById('m-name').textContent = p.n;
+    document.getElementById('m-size').textContent = p.s;
+    document.getElementById('m-life').innerHTML = p.life
+      ? '<div class="life"><svg class="ico"><use href="#i-hourglass"/></svg><div><small>Saqlash muddati</small><b>'+esc(p.life)+'</b></div></div>'+
+        '<p class="note">Muddat mahsulot zavodda qadoqlangan kundan boshlab hisoblanadi.</p>'
+      : '<div style="height:28px"></div>';
+  }
+  function open(btn){
+    lastBtn = btn; cur.list = btn.dataset.list; cur.i = +btn.dataset.i;
+    fill(LISTS[cur.list][cur.i]);
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    // Kartadagi rasm katta oynaga "uchib" kelib yaqinlashadi
+    var src = btn.querySelector('.stage img, .stage > .ico'), dst = stage.firstElementChild;
+    if(src && dst){
+      var a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+      var s = Math.min(a.width/b.width, a.height/b.height) || .4;
+      dst.style.transition = 'none';
+      dst.style.transform = 'translate('+((a.left+a.width/2)-(b.left+b.width/2))+'px,'+((a.top+a.height/2)-(b.top+b.height/2))+'px) scale('+s+')';
+      dst.getBoundingClientRect();
+      dst.classList.add('fly'); dst.style.transition = ''; dst.style.transform = '';
+      setTimeout(function(){ dst.classList.remove('fly'); }, 650);
+    }
+    modal.querySelector('.x').focus({preventScroll:true});
+  }
+  function close(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(lastBtn) lastBtn.focus({preventScroll:true});
+  }
+  function step(d){
+    var L = LISTS[cur.list]; cur.i = (cur.i + d + L.length) % L.length;
+    fill(L[cur.i]);
+    var img = stage.firstElementChild;
+    img.style.transition='none'; img.style.transform='translateX('+(d*60)+'px) scale(.8)'; img.style.opacity='0';
+    img.getBoundingClientRect();
+    img.style.transition='transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s'; img.style.transform=''; img.style.opacity='';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.prod'); if(b){ open(b); return; }
+    if(e.target.closest('[data-close]')) close();
+  });
+  modal.querySelector('.prev').addEventListener('click', function(){ step(-1); });
+  modal.querySelector('.next').addEventListener('click', function(){ step(1); });
+  document.addEventListener('keydown', function(e){
+    if(!modal.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') step(-1);
+    if(e.key==='ArrowRight') step(1);
+  });
+  // Oynadagi mahsulotni sichqoncha bilan aylantirish (3D)
+  stage.addEventListener('pointermove', function(e){
+    var img = stage.firstElementChild; if(!img || img.classList.contains('fly')) return;
+    var r = stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    img.style.transform = 'rotateY('+(x*36)+'deg) rotateX('+(-y*24)+'deg) scale(1.06)';
+  });
+  stage.addEventListener('pointerleave', function(){ var img=stage.firstElementChild; if(img) img.style.transform=''; });
+
+  /* ---------- Barcha tugmalar ariza bo'limiga silliq tushadi ---------- */
+  document.querySelectorAll('.js-ariza').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      if(modal.classList.contains('open')) close();
+      document.getElementById('ariza').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ document.getElementById('ism').focus({preventScroll:true}); }, 800);
+    });
+  });
+
+  // Forma hozircha faqat ko'rinish: hech narsa yubormaydi
+  document.getElementById('ariza-forma').addEventListener('submit', function(e){ e.preventDefault(); });
+</script>
+</body>
+</html>
