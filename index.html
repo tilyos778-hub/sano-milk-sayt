@@ -271,9 +271,16 @@
   .apply p.lead{font-size:20px;color:var(--muted)}
   form{background:var(--bg);border-radius:28px;padding:40px;box-shadow:var(--sh)}
   label{display:block;font-weight:600;margin-bottom:8px}
-  input{width:100%;font:inherit;padding:16px 18px;border-radius:14px;border:1.5px solid #DCD2C9;background:#fff;margin-bottom:22px;color:var(--ink);box-shadow:inset 0 2px 4px rgba(26,34,51,.05);transition:border-color .2s,box-shadow .2s}
-  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,71,164,.15)}
+  input,textarea{width:100%;font:inherit;padding:16px 18px;border-radius:14px;border:1.5px solid #DCD2C9;background:#fff;margin-bottom:22px;color:var(--ink);box-shadow:inset 0 2px 4px rgba(26,34,51,.05);transition:border-color .2s,box-shadow .2s}
+  textarea{resize:vertical;min-height:90px}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(26,71,164,.15)}
+  input.err{border-color:var(--red);box-shadow:0 0 0 4px rgba(217,8,56,.12)}
+  label .ixt{font-weight:400;color:var(--muted)}
   form .btn{width:100%;justify-content:center}
+  form .btn[disabled]{opacity:.7;cursor:wait}
+  .fmsg{margin-top:18px;font-weight:600;text-align:center;min-height:1.6em}
+  .fmsg.ok{color:#1B7A3D}
+  .fmsg.bad{color:var(--red)}
 
   footer{background:var(--ink);color:rgba(255,255,255,.8);padding:44px 0;font-size:15.5px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
@@ -600,13 +607,16 @@
       <h2>Ariza qoldiring — <span class="hl">o'zimiz sizga qo'ng'iroq qilamiz</span></h2>
       <p class="lead">Ma'lumotlaringizni yozing.</p>
     </div>
-    <!-- Hozircha faqat ko'rinish: forma hech qayerga yubormaydi. Keyingi darsda jadvalga ulanadi. -->
+    <!-- Forma Google Sheets'dagi "Biznes raqamlari" → "Lidlar" varag'iga yuboradi -->
     <form id="ariza-forma" class="rv" novalidate>
       <label for="ism">Ismingiz</label>
-      <input id="ism" name="ism" type="text" placeholder="masalan: Akmal" autocomplete="name">
+      <input id="ism" name="ism" type="text" placeholder="masalan: Akmal" autocomplete="name" required>
       <label for="tel">Telefon raqamingiz</label>
-      <input id="tel" name="telefon" type="tel" placeholder="+998 __ ___ __ __" autocomplete="tel">
+      <input id="tel" name="telefon" type="tel" placeholder="+998 __ ___ __ __" autocomplete="tel" value="+998 " required>
+      <label for="izoh">Izoh <span class="ixt">(ixtiyoriy)</span></label>
+      <textarea id="izoh" name="izoh" rows="3" placeholder="masalan: do'kon manzili yoki qulay vaqt"></textarea>
       <button type="submit" class="btn">Ariza qoldirish</button>
+      <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -852,8 +862,35 @@
     });
   });
 
-  // Forma hozircha faqat ko'rinish: hech narsa yubormaydi
-  document.getElementById('ariza-forma').addEventListener('submit', function(e){ e.preventDefault(); });
+  /* ---------- Ariza formasi → Google Sheets ("Lidlar" varag'i) ---------- */
+  var JADVAL_URL = 'https://script.google.com/macros/s/AKfycbybMmUHyQudVaJ3dtMVniuV0Xel6p8xitHoX2G6EzEoBjLymo1dj4Sa8uyV8EJoKFh8hw/exec';
+  var forma = document.getElementById('ariza-forma'), fmsg = document.getElementById('fmsg');
+  var fIsm = document.getElementById('ism'), fTel = document.getElementById('tel'), fIzoh = document.getElementById('izoh');
+  function xabar(t, tur){ fmsg.textContent = t; fmsg.className = 'fmsg ' + (tur||''); }
+  [fIsm, fTel].forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('err'); }); });
+  forma.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ism = fIsm.value.trim();
+    var tel = fTel.value.replace(/[\s\-()]/g, '');   // bo'sh joy, chiziqcha, qavslarni olib tashlaymiz
+    if(!ism){ fIsm.classList.add('err'); fIsm.focus(); return xabar('Ismingizni yozing', 'bad'); }
+    if(!/^\+998\d{9}$/.test(tel)){
+      fTel.classList.add('err'); fTel.focus();
+      return xabar('Telefon +998 bilan boshlansin, masalan: +998 90 123 45 67', 'bad');
+    }
+    if(!navigator.onLine) return xabar('Internetni tekshirib, qayta urinib ko\'ring', 'bad');
+    var btn = forma.querySelector('button[type=submit]');
+    btn.disabled = true; xabar('Yuborilmoqda...');
+    fetch(JADVAL_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ ism: ism, telefon: tel, izoh: fIzoh.value.trim() })
+    }).then(function(){
+      xabar('Rahmat! Tez orada bog\'lanamiz', 'ok');
+      forma.reset();
+    }).catch(function(){
+      xabar('Internetni tekshirib, qayta urinib ko\'ring', 'bad');
+    }).then(function(){ btn.disabled = false; });
+  });
 </script>
 </body>
 </html>
